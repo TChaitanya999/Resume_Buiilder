@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .tab-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="url"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 12px;
+            font-size: 0.9em;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+
+        .items-list {
+            margin-top: 30px;
+        }
+
+        .item-card {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-content {
+            flex-grow: 1;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .item-subtitle {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-tag button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2em;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .achievement-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer {
+            background: #f9f9f9;
+            padding: 20px 40px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-generate {
+            background: #27ae60;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1em;
+        }
+
+        .btn-generate:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-buttons {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 Resume Builder</h1>
+            <p>Create your professional resume in minutes</p>
+        </div>
+
+        <div class="content">
+            <div class="success-message" id="successMessage">✓ Saved successfully!</div>
+
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('contact')">👤 Contact Info</button>
+                <button class="tab-btn" onclick="switchTab('experience')">💼 Experience</button>
+                <button class="tab-btn" onclick="switchTab('education')">🎓 Education</button>
+                <button class="tab-btn" onclick="switchTab('skills')">🛠️ Skills</button>
+                <button class="tab-btn" onclick="switchTab('projects')">🚀 Projects</button>
+                <button class="tab-btn" onclick="switchTab('certifications')">📜 Certifications</button>
+                <button class="tab-btn" onclick="switchTab('achievements')">⭐ Achievements</button>
+            </div>
+
+            <!-- Contact Info Tab -->
+            <div id="contact" class="tab-content active">
+                <div class="section">
+                    <div class="section-title">Contact Information</div>
+                    <div class="two-column">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" placeholder="your.email@example.com" required>
+                        </div>
+                    </div>
+                    <div class="two-column">
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="text" id="phone" placeholder="+1 (555) 123-4567" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" placeholder="City, Country">
+                        </div>
+                    </div>
+                    <div class="two-column">
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn URL</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="form-group">
+                            <label for="github">GitHub URL</label>
+                            <input type="url" id="github" placeholder="https://github.com/yourprofile">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Tab -->
+            <div id="experience" class="tab-content">
+                <div class="section">
+                    <div class="section-title">Work Experience</div>
+                    <div class="form-group">
+                        <label for="expTitle">Job Title *</label>
+                        <input type="text" id="expTitle" placeholder="e.g., Senior Developer">
+                    </div>
+                    <div class="form-group">
+                        <label for="expCompany">Company *</label>
+                        <input type="text" id="expCompany" placeholder="Company name">
+                    </div>
+                    <div class="two-column">
+                        <div class="form-group">
+                            <label for="expStart">Start Date *</label>
+                            <input type="text" id="expStart" placeholder="e.g., June 2020">
+                        </div>
+                        <div class="form-group">
+                            <label for="expEnd">End Date *</label>
+                            <input type="text" id="expEnd" placeholder="e.g., Present or December 2023">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="expDetails">Job Details/Responsibilities</label>
+                        <textarea id="expDetails" placeholder="Describe your responsibilities and achievements"></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="addExperience()">+ Add Experience</button>
+
+                    <div class="items-list" id="experienceList"></div>
+                </div>
+            </div>
+
+            <!-- Education Tab -->
+            <div id="education" class="tab-content">
+                <div class="section">
+                    <div class="section-title">Education</div>
+                    <div class="form-group">
+                        <label for="eduDegree">Degree/Certification *</label>
+                        <input type="text" id="eduDegree" placeholder="e.g., Bachelor of Science in Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label for="eduInstitution">Institution *</label>
+                        <input type="text" id="eduInstitution" placeholder="University/School name">
+                    </div>
+                    <div class="two-column">
+                        <div class="form-group">
+                            <label for="eduStart">Start Year</label>
+                            <input type="text" id="eduStart" placeholder="2020">
+                        </div>
+                        <div class="form-group">
+                            <label for="eduEnd">End Year</label>
+                            <input type="text" id="eduEnd" placeholder="2024">
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="addEducation()">+ Add Education</button>
+
+                    <div class="items-list" id="educationList"></div>
+                </div>
+            </div>
+
+            <!-- Skills Tab -->
+            <div id="skills" class="tab-content">
+                <div class="section">
+                    <div class="section-title">Skills</div>
+                    <div class="form-group">
+                        <label for="skillInput">Add a Skill</label>
+                        <input type="text" id="skillInput" placeholder="e.g., Python, JavaScript, Project Management">
+                    </div>
+                    <button class="btn-primary" onclick="addSkill()">+ Add Skill</button>
+
+                    <div class="skills-container" id="skillsList"></div>
+                </div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div id="projects" class="tab-content">
+                <div class="section">
+                    <div class="section-title">Projects</div>
+                    <div class="form-group">
+                        <label for="projName">Project Name *</label>
+                        <input type="text" id="projName" placeholder="e.g., E-commerce Platform">
+                    </div>
+                    <div class="form-group">
+                        <label for="projDesc">Description</label>
+                        <textarea id="projDesc" placeholder="Describe the project and your role in it"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="projTech">Technologies Used</label>
+                        <input type="text" id="projTech" placeholder="Python, Django, PostgreSQL">
+                    </div>
+                    <button class="btn-primary" onclick="addProject()">+ Add Project</button>
+
+                    <div class="items-list" id="projectsList"></div>
+                </div>
+            </div>
+
+            <!-- Certifications Tab -->
+            <div id="certifications" class="tab-content">
+                <div class="section">
+                    <div class="section-title">Certifications</div>
+                    <div class="form-group">
+                        <label for="certName">Certification Name *</label>
+                        <input type="text" id="certName" placeholder="e.g., AWS Certified Solutions Architect">
+                    </div>
+                    <div class="two-column">
+                        <div class="form-group">
+                            <label for="certProvider">Provider</label>
+                            <input type="text" id="certProvider" placeholder="e.g., Amazon Web Services">
+                        </div>
+                        <div class="form-group">
+                            <label for="certYear">Year</label>
+                            <input type="text" id="certYear" placeholder="2023">
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="addCertification()">+ Add Certification</button>
+
+                    <div class="items-list" id="certificationsList"></div>
+                </div>
+            </div>
+
+            <!-- Achievements Tab -->
+            <div id="achievements" class="tab-content">
+                <div class="section">
+                    <div class="section-title">Achievements & Awards</div>
+                    <div class="form-group">
+                        <label for="achievementInput">Add an Achievement</label>
+                        <input type="text" id="achievementInput" placeholder="e.g., Employee of the Month - January 2024">
+                    </div>
+                    <button class="btn-primary" onclick="addAchievement()">+ Add Achievement</button>
+
+                    <div id="achievementsList" class="items-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button class="btn-primary" onclick="saveResume()">💾 Save Resume</button>
+            <button class="btn-generate" onclick="generatePDF()">📥 Download PDF</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showSuccess() {
+            const msg = document.getElementById('successMessage');
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 2000);
+        }
+
+        // Contact Info
+        function saveResume() {
+            const data = {
+                contact_info: {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    linkedin: document.getElementById('linkedin').value,
+                    github: document.getElementById('github').value
+                },
+                experience: [],
+                education: [],
+                skills: [],
+                projects: [],
+                certifications: [],
+                achievements: []
+            };
+
+            // Collect all entries
+            [...document.querySelectorAll('.item-card')].forEach(card => {
+                const subtitle = card.querySelector('.item-subtitle').innerText;
+            });
+
+            fetch(`${API_BASE}/resume`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(getFullResume())
+            }).then(() => showSuccess());
+        }
+
+        function getFullResume() {
+            return {
+                contact_info: {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    linkedin: document.getElementById('linkedin').value,
+                    github: document.getElementById('github').value
+                },
+                experience: JSON.parse(localStorage.getItem('experience') || '[]'),
+                education: JSON.parse(localStorage.getItem('education') || '[]'),
+                skills: JSON.parse(localStorage.getItem('skills') || '[]'),
+                projects: JSON.parse(localStorage.getItem('projects') || '[]'),
+                certifications: JSON.parse(localStorage.getItem('certifications') || '[]'),
+                achievements: JSON.parse(localStorage.getItem('achievements') || '[]')
+            };
+        }
+
+        // Experience
+        function addExperience() {
+            const exp = {
+                title: document.getElementById('expTitle').value,
+                company: document.getElementById('expCompany').value,
+                start_date: document.getElementById('expStart').value,
+                end_date: document.getElementById('expEnd').value,
+                details: document.getElementById('expDetails').value
+            };
+
+            if (!exp.title || !exp.company) {
+                alert('Please fill in Job Title and Company');
+                return;
+            }
+
+            let experiences = JSON.parse(localStorage.getItem('experience') || '[]');
+            experiences.push(exp);
+            localStorage.setItem('experience', JSON.stringify(experiences));
+
+            renderExperience();
+            document.getElementById('expTitle').value = '';
+            document.getElementById('expCompany').value = '';
+            document.getElementById('expStart').value = '';
+            document.getElementById('expEnd').value = '';
+            document.getElementById('expDetails').value = '';
+            showSuccess();
+        }
+
+        function renderExperience() {
+            const list = document.getElementById('experienceList');
+            const experiences = JSON.parse(localStorage.getItem('experience') || '[]');
+
+            list.innerHTML = experiences.map((exp, idx) => `
+                <div class="item-card">
+                    <div class="item-content">
+                        <div class="item-title">${exp.title}</div>
+                        <div class="item-subtitle">${exp.company} | ${exp.start_date} - ${exp.end_date}</div>
+                    </div>
+                    <button class="btn-danger" onclick="removeItem('experience', ${idx})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        // Education
+        function addEducation() {
+            const edu = {
+                degree: document.getElementById('eduDegree').value,
+                institution: document.getElementById('eduInstitution').value,
+                start_year: document.getElementById('eduStart').value,
+                end_year: document.getElementById('eduEnd').value
+            };
+
+            if (!edu.degree || !edu.institution) {
+                alert('Please fill in Degree and Institution');
+                return;
+            }
+
+            let educations = JSON.parse(localStorage.getItem('education') || '[]');
+            educations.push(edu);
+            localStorage.setItem('education', JSON.stringify(educations));
+
+            renderEducation();
+            document.getElementById('eduDegree').value = '';
+            document.getElementById('eduInstitution').value = '';
+            document.getElementById('eduStart').value = '';
+            document.getElementById('eduEnd').value = '';
+            showSuccess();
+        }
+
+        function renderEducation() {
+            const list = document.getElementById('educationList');
+            const educations = JSON.parse(localStorage.getItem('education') || '[]');
+
+            list.innerHTML = educations.map((edu, idx) => `
+                <div class="item-card">
+                    <div class="item-content">
+                        <div class="item-title">${edu.degree}</div>
+                        <div class="item-subtitle">${edu.institution} | ${edu.start_year} - ${edu.end_year}</div>
+                    </div>
+                    <button class="btn-danger" onclick="removeItem('education', ${idx})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        // Skills
+        function addSkill() {
+            const skill = document.getElementById('skillInput').value.trim();
+            if (!skill) return;
+
+            let skills = JSON.parse(localStorage.getItem('skills') || '[]');
+            skills.push(skill);
+            localStorage.setItem('skills', JSON.stringify(skills));
+
+            renderSkills();
+            document.getElementById('skillInput').value = '';
+            showSuccess();
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skillsList');
+            const skills = JSON.parse(localStorage.getItem('skills') || '[]');
+
+            container.innerHTML = skills.map((skill, idx) => `
+                <div class="skill-tag">
+                    ${skill}
+                    <button onclick="removeItem('skills', ${idx})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // Projects
+        function addProject() {
+            const proj = {
+                name: document.getElementById('projName').value,
+                description: document.getElementById('projDesc').value,
+                technologies: document.getElementById('projTech').value
+            };
+
+            if (!proj.name) {
+                alert('Please enter a project name');
+                return;
+            }
+
+            let projects = JSON.parse(localStorage.getItem('projects') || '[]');
+            projects.push(proj);
+            localStorage.setItem('projects', JSON.stringify(projects));
+
+            renderProjects();
+            document.getElementById('projName').value = '';
+            document.getElementById('projDesc').value = '';
+            document.getElementById('projTech').value = '';
+            showSuccess();
+        }
+
+        function renderProjects() {
+            const list = document.getElementById('projectsList');
+            const projects = JSON.parse(localStorage.getItem('projects') || '[]');
+
+            list.innerHTML = projects.map((proj, idx) => `
+                <div class="item-card">
+                    <div class="item-content">
+                        <div class="item-title">${proj.name}</div>
+                        <div class="item-subtitle">Technologies: ${proj.technologies}</div>
+                    </div>
+                    <button class="btn-danger" onclick="removeItem('projects', ${idx})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        // Certifications
+        function addCertification() {
+            const cert = {
+                name: document.getElementById('certName').value,
+                provider: document.getElementById('certProvider').value,
+                year: document.getElementById('certYear').value
+            };
+
+            if (!cert.name) {
+                alert('Please enter certification name');
+                return;
+            }
+
+            let certs = JSON.parse(localStorage.getItem('certifications') || '[]');
+            certs.push(cert);
+            localStorage.setItem('certifications', JSON.stringify(certs));
+
+            renderCertifications();
+            document.getElementById('certName').value = '';
+            document.getElementById('certProvider').value = '';
+            document.getElementById('certYear').value = '';
+            showSuccess();
+        }
+
+        function renderCertifications() {
+            const list = document.getElementById('certificationsList');
+            const certs = JSON.parse(localStorage.getItem('certifications') || '[]');
+
+            list.innerHTML = certs.map((cert, idx) => `
+                <div class="item-card">
+                    <div class="item-content">
+                        <div class="item-title">${cert.name}</div>
+                        <div class="item-subtitle">${cert.provider} - ${cert.year}</div>
+                    </div>
+                    <button class="btn-danger" onclick="removeItem('certifications', ${idx})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        // Achievements
+        function addAchievement() {
+            const achievement = document.getElementById('achievementInput').value.trim();
+            if (!achievement) return;
+
+            let achievements = JSON.parse(localStorage.getItem('achievements') || '[]');
+            achievements.push(achievement);
+            localStorage.setItem('achievements', JSON.stringify(achievements));
+
+            renderAchievements();
+            document.getElementById('achievementInput').value = '';
+            showSuccess();
+        }
+
+        function renderAchievements() {
+            const list = document.getElementById('achievementsList');
+            const achievements = JSON.parse(localStorage.getItem('achievements') || '[]');
+
+            list.innerHTML = achievements.map((ach, idx) => `
+                <div class="achievement-item">
+                    <span>• ${ach}</span>
+                    <button class="btn-danger" onclick="removeItem('achievements', ${idx})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        // Remove Item
+        function removeItem(type, idx) {
+            let items = JSON.parse(localStorage.getItem(type) || '[]');
+            items.splice(idx, 1);
+            localStorage.setItem(type, JSON.stringify(items));
+
+            if (type === 'experience') renderExperience();
+            else if (type === 'education') renderEducation();
+            else if (type === 'skills') renderSkills();
+            else if (type === 'projects') renderProjects();
+            else if (type === 'certifications') renderCertifications();
+            else if (type === 'achievements') renderAchievements();
+        }
+
+        // Generate PDF
+        function generatePDF() {
+            const data = getFullResume();
+
+            fetch('/generate-pdf', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.blob())
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'resume.pdf';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                a.remove();
+            });
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            renderExperience();
+            renderEducation();
+            renderSkills();
+            renderProjects();
+            renderCertifications();
+            renderAchievements();
+        });
+    </script>
+</body>
+</html>
